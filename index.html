@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ndivhuwo Portfolio | Welcome</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="content">
+    <h1 id="typing"></h1>
+    <p id="loadingText">Loading Developer Portfolio...</p>
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <a href="portfolio.html" class="btn" id="enterBtn">ENTER PORTFOLIO</a>
+</div>
+
+<script>
+// MATRIX BINARY RAIN
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01";
+const matrix = letters.split("");
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = [];
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+    ctx.fillStyle="rgba(15,23,42,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#60a5fa";
+    ctx.font=fontSize+"px monospace";
+    for(let i=0;i<drops.length;i++){
+        const text=matrix[Math.floor(Math.random()*matrix.length)];
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+        if(drops[i]*fontSize>canvas.height && Math.random()>0.975) drops[i]=0;
+        drops[i]++;
+    }
+}
+setInterval(draw,33);
+
+// TYPING EFFECT
+const text="ACCESSING NDIVHUWO PORTFOLIO...";
+let i=0;
+function typing(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,60);
+    }
+}
+typing();
+
+// LOADING PROGRESS
+let progress=0;
+const bar=document.getElementById("progressBar");
+const loadingText=document.getElementById("loadingText");
+const enterBtn=document.getElementById("enterBtn");
+
+const loading=setInterval(()=>{
+    progress+=5;
+    bar.style.width=progress+"%";
+    if(progress>=100){
+        clearInterval(loading);
+        loadingText.textContent="Loading Complete!";
+        enterBtn.style.display="inline-block";
+    }
+},200);
+</script>
+
+</body>
+</html>

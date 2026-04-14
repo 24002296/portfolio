@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ndivhuwo | Student Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Ndivhuwo</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h2>Hello, I’m <span>Ndivhuwo Mphaphuli</span></h2>
+        <p>
+            A motivated university student passionate about technology, problem-solving,
+            and building real-world solutions.
+        </p>
+        <a href="#projects" class="btn">View My Work</a>
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-title">
+        <h3>About Me</h3>
+    </div>
+    <p class="center-text">
+        I am a University of Venda student studying Computer Science.
+        I enjoy learning new technologies, working on projects, and improving
+        my programming and problem-solving skills. I am eager to gain practical
+        experience and grow as a professional.
+    </p>
+</section>
+
+<section id="skills">
+    <div class="section-title">
+        <h3>My Skills</h3>
+    </div>
+    <div class="grid">
+        <div class="card">HTML & CSS</div>
+        <div class="card">JavaScript</div>
+        <div class="card">Python</div>
+        <div class="card">C++</div>
+        <div class="card">Git & GitHub</div>
+        <div class="card">MYSQL</div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="section-title">
+        <h3>Projects</h3>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <h4>Student Portfolio Website</h4>
+            <p>A personal portfolio built using HTML and CSS.</p>
+        </div>
+        <div class="card">
+            <h4>Signal website</h4>
+            <p>A website for FX signals.</p>
+        </div>
+        <div class="card">
+            <h4>Lost Student Card Website</h4>
+            <p>A simple website to help students report lost Student cards.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h3>Looking for Opportunities</h3>
+    <p>I am open to internships, learnerships, and collaborative projects.</p>
+</section>
+
+<section id="contact">
+    <div class="section-title">
+        <h3>Contact Me</h3>
+    </div>
+
+    <div class="contact">
+        <!-- Contact Form Card -->
+        <div class="contact-card form-card">
+            <form>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+
+                <button class="btn" type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <!-- Contact Links Cards -->
+        <div class="contact-cards">
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:ndivhuwomphaphuli208@gmail.com">ndivhuwomphaphuli208@gmail.com</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+27691751686">+27 69 175 1686</a>
+            </div>
+            <div class="contact-card">
+                <i class="fab fa-github"></i>
+                <a href="https://github.com/24002296" target="_blank">github.com/24002296</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Ndivhuwo. Student Portfolio.</p>
+</footer>
+
+<script>
+// Smooth scrolling
+document.querySelectorAll("nav a").forEach(anchor => {
+
+    anchor.addEventListener("click", function(e){
+
+        const target = this.getAttribute("href");
+
+        // Only apply smooth scrolling for internal sections
+        if(target.startsWith("#")){
+
+            e.preventDefault();
+
+            const section = document.querySelector(target);
+
+            if(section){
+                section.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
+
+        }
+
+    });
+
+});
+
+// Active link highlighting
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('nav a');
+
+window.addEventListener('scroll', ()=>{
+    let current = '';
+    sections.forEach(section=>{
+        const sectionTop = section.offsetTop - 70;
+        if(scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link=>{
+        link.classList.remove('active');
+        if(link.getAttribute('href') === '#'+current) link.classList.add('active');
+    });
+});
+
+// Section reveal on scroll
+window.addEventListener('scroll', ()=>{
+    sections.forEach(section=>{
+        const trigger = window.innerHeight * 0.8;
+        if(section.getBoundingClientRect().top < trigger){
+            section.style.opacity = "1";
+            section.style.transform = "translateY(0)";
+        }
+    });
+});
+
+// Contact form validation
+const form = document.querySelector('form');
+form.addEventListener('submit', e=>{
+    const name = form.querySelector('input[type=text]').value;
+    const email = form.querySelector('input[type=email]').value;
+    if(name === "" || email === ""){
+        alert("Please fill in all required fields.");
+        e.preventDefault();
+    } else {
+        alert("Message sent successfully!");
+    }
+});
+</script>
+
+</body>
+</html>
